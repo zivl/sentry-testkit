@@ -1,3 +1,3 @@
-import sentryTestkit from '../../dist/index.js'
+import sentryTestkit from 'sentry-testkit'
 
 sentryTestkit()

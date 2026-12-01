@@ -4,7 +4,7 @@ import { createTestkit } from './testkit'
 import { createInitNetworkInterceptor } from './initNetworkInterceptor'
 import { createSentryTransport } from './sentryTransport'
 
-export default function() {
+function create() {
   const testkit = createTestkit()
   const sentryTransport = createSentryTransport(testkit)
   const initNetworkInterceptor = createInitNetworkInterceptor(testkit)
@@ -15,3 +15,5 @@ export default function() {
     initNetworkInterceptor,
   }
 }
+
+export default create

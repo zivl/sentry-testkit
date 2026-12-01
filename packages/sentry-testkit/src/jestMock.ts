@@ -1,6 +1,7 @@
+import mockSentryTestkit from './index'
+
 jest.mock('@sentry/browser', () => {
-  const sentryTestkit = jest.requireActual('./index')
-  const { testkit, sentryTransport } = sentryTestkit()
+  const { testkit, sentryTransport } = mockSentryTestkit()
   const Sentry = jest.requireActual('@sentry/browser')
   // @ts-expect-error
   global.testkit = testkit

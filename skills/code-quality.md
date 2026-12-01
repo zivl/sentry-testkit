@@ -17,7 +17,7 @@ yarn lint && yarn build && yarn test
 | Command | What it actually does | Fails on |
 |---------|----------------------|----------|
 | `yarn lint` | ESLint over `src` and `__tests__`, enforcing Prettier | Any formatting deviation |
-| `yarn build` | `tsc` — this is the type check, there is no separate one | Any type error |
+| `yarn build` | `tsc --noEmit` (the type check), then `tsup` (ESM + CJS bundles and `.d.ts`/`.d.mts`) | Any type error or bundling error |
 | `yarn test` | Jest, full suite | Any failing test |
 
 To auto-fix formatting instead of just reporting it:
@@ -26,7 +26,7 @@ To auto-fix formatting instead of just reporting it:
 yarn workspace sentry-testkit lint:fix
 ```
 
-`yarn build` is the type check. There is no `typecheck` script — do not skip the build assuming your editor already caught everything, because `noUnusedLocals` and `noUncheckedIndexedAccess` surface errors that editors often show only as hints.
+`yarn build` runs the type check first. There is no separate `typecheck` script — do not skip the build assuming your editor already caught everything, because `noUnusedLocals` and `noUncheckedIndexedAccess` surface errors that editors often show only as hints.
 
 ---
 
@@ -107,7 +107,7 @@ The version bump is derived from the commit message by release-please. **Never**
 
 - **Node 18, 20, and 22** — CI runs all three. `.nvmrc` pins 22.12.0 for local development, so a Node 20+ API will work on your machine and fail CI on 18.
 - **`@sentry/*` v9 and v10** — CI runs both. See the dual-version guidance in [Code Writing](code-writing.md).
-- **Browser** — `tsconfig` targets ES5 with `dom` in `lib`. Node globals are not available in browser-reachable code.
+- **Browser** — the bundles target ES2017 (`tsup.config.ts`); `tsconfig` has `dom` in `lib` for type checking. Node globals are not available in browser-reachable code.
 
 That is a six-cell matrix. Local green is necessary, not sufficient.
 

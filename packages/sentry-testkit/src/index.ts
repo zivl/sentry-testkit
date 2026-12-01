@@ -17,5 +17,4 @@ function create() {
   }
 }
 
-create.default = create
-export = create
+export default create

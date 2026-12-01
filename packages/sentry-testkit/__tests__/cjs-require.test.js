@@ -1,8 +1,12 @@
-const sentryTestkit = require('../dist/index')
+const sentryTestkit = require('sentry-testkit')
+const sentryTestkitBrowser = require('sentry-testkit/browser')
 
 describe('commonjs require', () => {
-  it('should allow to require both default and non-default exports', () => {
+  it('should return the factory from require', () => {
     expect(sentryTestkit()).toBeDefined()
-    expect(sentryTestkit.default()).toBeDefined()
+  })
+
+  it('should allow to require the browser entry', () => {
+    expect(sentryTestkitBrowser()).toBeDefined()
   })
 })

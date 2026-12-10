@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.6.2](https://github.com/zivl/sentry-testkit/compare/sentry-testkit-v7.6.1...sentry-testkit-v7.6.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **browser:** export the factory as module.exports so default imports work ([#391](https://github.com/zivl/sentry-testkit/issues/391)) ([a039586](https://github.com/zivl/sentry-testkit/commit/a03958644144ce69cbc775570c77ba1c5511f7a6))
+
 ## [7.6.1](https://github.com/zivl/sentry-testkit/compare/sentry-testkit-v7.6.0...sentry-testkit-v7.6.1) (2026-11-08)
 
 

@@ -16,7 +16,9 @@
       "require": "./dist/browser.js",
       "types": "./dist/browser.d.ts",
       "default": "./dist/browser.js"
-    }
+    },
+    "./dist/jestMock": "./dist/jestMock.js",
+    "./dist/jestMock.js": "./dist/jestMock.js"
   },
   "files": [
     "dist"

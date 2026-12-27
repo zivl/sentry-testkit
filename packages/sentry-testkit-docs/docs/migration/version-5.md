@@ -13,13 +13,13 @@ Unfortunately, due to some race condition or wrong definition, we can't get to r
 To remind, it was possible if you're using `Jest` for testing, all you have to do in your `***.spec.js` file is to import the Jest mock as follows:
 ```javascript
 // some.spec.js
-import { testkit } from 'sentry-testkit/dist/jestMock';
+import 'sentry-testkit/dist/jestMock';
 
 test('something', function () {
     // click
     // clack
     // BOOM!
-    expect(testkit.reports().length).toBeGreaterThan(0);
+    expect(global.testkit.reports().length).toBeGreaterThan(0);
 });
 ```
 But we're having issue with that:

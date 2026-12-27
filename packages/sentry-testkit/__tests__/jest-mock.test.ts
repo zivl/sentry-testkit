@@ -1,4 +1,4 @@
-import '../src/jestMock'
+import 'sentry-testkit/dist/jestMock'
 import * as Sentry from '@sentry/browser'
 import { createCommonTests } from './commonTests'
 
